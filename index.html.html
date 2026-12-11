@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有据·留学办事助手</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{background:#f5f7fa;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:1.5rem}
+.app{max-width:900px;width:100%;background:#fff;border-radius:2.5rem;box-shadow:0 20px 40px rgba(0,20,30,.08);padding:2rem 2rem 1.2rem}
+.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4rem;flex-wrap:wrap;gap:1rem}
+h1{font-size:1.9rem;color:#0b2b3c}h1 span{font-size:1rem;color:#4b6a7c;background:#e9f0f5;padding:.2rem .9rem;border-radius:30px;margin-left:.5rem;vertical-align:middle}
+.sub{font-size:.95rem;color:#4e6b7c;border-left:3px solid #a0c0d0;padding-left:.75rem;margin-top:.4rem}
+.stamp{display:inline-block;font-size:.72rem;color:#7d97a8;background:#f1f6fa;border:1px solid #dce7ef;padding:.25rem .8rem;border-radius:20px;margin-top:.6rem}
+.btn{background:#fff;border:1.5px solid #cbdae3;color:#1f5068;padding:.6rem 1.2rem;border-radius:40px;cursor:pointer;font-size:.9rem;white-space:nowrap}
+.btn:hover{background:#eef4f9}
+.input{display:flex;gap:.75rem;margin-bottom:.6rem}
+.input input{flex:1;padding:1rem 1.3rem;border:1.5px solid #d9e2e9;border-radius:60px;font-size:1rem;outline:none}
+.input input:focus{border-color:#5e9cbd;box-shadow:0 0 0 4px rgba(94,156,189,.15)}
+.input button{background:#1e5c7e;color:#fff;border:none;padding:0 2rem;border-radius:60px;font-size:1rem;cursor:pointer}
+.input button:hover{background:#124660}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.chip{font-size:.8rem;color:#2c627f;background:#eef6fb;border:1px solid #cfe2ee;padding:.3rem .85rem;border-radius:30px;cursor:pointer}
+.chip:hover{background:#dceaf4}
+.cards{display:flex;flex-direction:column;gap:1.2rem;min-height:240px;margin-bottom:1.6rem}
+.card{background:#fff;border-radius:20px;padding:1.2rem 1.4rem;border:1px solid #e3ecf2;box-shadow:0 4px 12px rgba(0,20,30,.02);animation:f .25s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;flex-wrap:wrap;gap:.6rem}
+.src{font-size:.75rem;background:#eef3f8;color:#1f5e7e;padding:.35rem 1rem;border-radius:30px;border:1px solid #d0e0eb;cursor:pointer}
+.src:hover{background:#dce9f2}
+.src::before{content:"📎";margin-right:.3rem}
+.conf{font-size:.75rem;padding:.3rem .9rem;border-radius:30px}
+.high{background:#e6f3e9;color:#1c6b3c;border:1px solid #b8ddc4}
+.mid{background:#fff3dd;color:#8e6100;border:1px solid #f0d8a8}
+.low{background:#ffeaea;color:#b13e3e;border:1px solid #f6c1c1;font-weight:600}
+.body{font-size:.98rem;line-height:1.6;color:#1c3c4e}
+.warn{font-size:.8rem;background:#fff6e8;border-left:3px solid #f3b33d;padding:.65rem .9rem;border-radius:8px;color:#865d1c;margin-top:.6rem}
+.warn.red{background:#fff0f0;border-left-color:#e06060;color:#a83232}
+.cmp{background:#f8fbfe;border:1.5px dashed #b8d1e2;border-radius:24px;padding:1.4rem 1.8rem;margin:1rem 0 1.6rem;display:none}
+.cmp.show{display:block;animation:f .25s}
+.cmp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cmp-h h3{font-size:1rem;color:#2c4e63}
+.cmp-h h3::before{content:"⚡ ";margin-right:.3rem}
+.close{background:none;border:none;font-size:1.2rem;cursor:pointer;color:#7f9aab}
+.txt{background:#fff;border-radius:18px;padding:1.1rem 1.4rem;font-size:.95rem;line-height:1.7;color:#1f3b4b;border:1px solid #d8e5ef;font-style:italic}
+.txt strong{font-style:normal;color:#b34b2c}
+.hint{font-size:.75rem;color:#6d8b9e;margin-top:.7rem;text-align:right}
+.foot{text-align:center;font-size:.7rem;color:#90a8b8;border-top:1px solid #e0ecf3;padding-top:1.2rem;margin-top:.5rem}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1f3d51;color:#fff;padding:.9rem 2rem;border-radius:50px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.empty{text-align:center;color:#99b2c2;padding:2rem 1rem;background:#fafcfe;border-radius:20px;border:1px dashed #c8dae6}
+@media(max-width:640px){.app{padding:1.5rem 1rem}h1{font-size:1.5rem}.input{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header">
+<div>
+<h1>有据·留学办事助手<span>可核查AI</span></h1>
+<div class="sub">每一条建议都标明依据与可信度</div>
+<div class="stamp">📅 信息整理参考至 2025 年 · 请以官方最新发布为准</div>
+</div>
+<button class="btn" id="cmpBtn">⚖️ 对照：普通AI会这样答</button>
+</div>
+<div class="input"><input id="q" placeholder="输入问题，或点下方标签快速体验"><button id="ask">查询</button></div>
+<div class="chips" id="chips"></div>
+<div class="cards" id="cards"><div class="empty">✨ 输入问题或点上方标签，查看「带依据」的答案<br><span style="font-size:.8rem;color:#b0c4d2">看不见的地方，它会直接说“我不确定”</span></div></div>
+<div class="cmp" id="cmp"><div class="cmp-h"><h3>普通AI会这样答（无依据，却语气笃定）</h3><button class="close" id="close">✕</button></div><div class="txt">你需要准备好所有材料，保证签证顺利。体检一般不需要，除非学校要求。选课随便选，容易过就行。住宿到了再找也来得及。<strong>（以上回答未提供任何官方来源，且包含不准确信息）</strong></div><div class="hint">— 没有依据的确定性，是危险的</div></div>
+<div class="foot">本工具用于演示「可核查AI」，依据请以官方为准</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const D=[
+{k:['出发前','行前','准备什么','行李','出发','临行'],label:'出发前',t:'出发前需确保护照有效期覆盖课程时长+6个月，并检查签证生效日期。建议携带学校录取通知书、住宿证明、资金证明复印件，并提前在爱尔兰移民局官网注册IRP预约。',s:'爱尔兰移民局官网',d:'来源：爱尔兰移民局官网（irishimmigration.ie）国际学生行前指南',c:'high'},
+{k:['签证','签证要求','学生签证','入境','签证材料','irp'],label:'签证',t:'爱尔兰学生签证需提供：护照、录取通知书、学费支付证明、资金证明（建议至少€10,000/年）、私人医疗保险。签证申请一般应尽早提交，预留出审理时间。',s:'爱尔兰驻华使馆签证处',d:'来源：爱尔兰驻华大使馆官网 – 学生签证清单',c:'high'},
+{k:['体检','健康检查','疫苗','接种','肺结核','medical'],label:'体检',t:'关于体检要求，不同学校/课程可能有不同规定。部分医学相关专业需提供疫苗接种记录，但一般留学签证不强制体检。建议直接联系学校国际处确认。',s:'学校国际处通知（推测）',d:'来源：基于常见学校邮件推测，未找到统一官方文件',c:'low'},
+{k:['选课','课程选择','选课注意','注册课程','module'],label:'选课',t:'选课需注意先修课要求与学分限制。建议第一学期不要选满学分，留出适应时间。务必在add/drop截止日期前完成调整，并确认课程容量。',s:'学校国际处通知',d:'来源：都柏林大学国际学生手册 – 选课与注册章节',c:'high'},
+{k:['住宿','租房','宿舍','公寓','homestay','学生公寓'],label:'住宿',t:'学生宿舍通常需提前半年申请，校外租房注意押金保护（RTB）。近期租房骗局较多，建议通过学校官方住宿办公室或持牌中介。部分信息来自非官方群组，请务必核实。',s:'爱尔兰住宿委员会/非官方群组',d:'来源：爱尔兰住宿委员会(RTB)指南 + 学生论坛信息整合',c:'mid'},
+{k:['银行卡','开户','手机卡','bank','开户流程'],label:'银行卡',t:'爱尔兰开户需提供护照、录取通知书、地址证明（租房合同或学校信）。推荐Bank of Ireland或AIB，部分网点需预约。手机卡可选Three或Vodafone，机场即可购买。',s:'爱尔兰银行官网/学校生活指南',d:'来源：Bank of Ireland 国际学生开户说明 + 学校新生指南',c:'high'},
+{k:['保险','医疗保险','health insurance'],label:'保险',t:'非欧盟学生通常需购买私人医疗保险。有的学校统一代办，有的需自行购买。具体金额与要求各校不同，建议以学校通知为准。',s:'学校通知（部分）',d:'来源：多所学校国际学生手册整合',c:'mid'},
+{k:['打工','兼职','工作','part-time'],label:'打工',t:'持学生签证每周通常可打工一定小时数（学期中与假期规定不同），具体上限与规定以爱尔兰移民局现行政策为准。',s:'爱尔兰移民局官网',d:'来源：爱尔兰移民局（irishimmigration.ie）学生工作规定',c:'high'}
+];
+const F={t:'这个问题暂时没有权威预设答案。建议你直接访问学校国际处官网或爱尔兰移民局官网查询最新信息。留学政策常有变动，请以官方发布为准。',s:'建议自行核实',d:'来源：无预设依据，建议查询官方渠道',c:'low'};
+const q=document.getElementById('q'),cards=document.getElementById('cards'),toast=document.getElementById('toast'),chips=document.getElementById('chips');
+let timer;
+function pop(s){clearTimeout(timer);toast.textContent='📌 '+s;toast.classList.add('show');timer=setTimeout(()=>toast.classList.remove('show'),3000)}
+function find(v){v=v.toLowerCase().trim();if(!v)return null;for(let i of D){if(i.k.some(k=>v.includes(k)))return i}return F}
+function conf(c){if(c==='high')return{cls:'high',txt:'✅ 有依据',warn:''};if(c==='mid')return{cls:'mid',txt:'⚠️ 部分存疑',warn:'<div class="warn">⚠️ 部分信息缺乏权威依据，请自行核实官方信息</div>'};return{cls:'low',txt:'❓ 我不确定，请自行核实',warn:'<div class="warn red">❓ 缺乏权威依据，请自行核实官方信息</div>'}}
+function render(o){if(!o)return;const c=conf(o.c);cards.innerHTML=`<div class="card"><div class="card-h"><span class="src" data-d="${o.d}">${o.s}</span><span class="conf ${c.cls}">${c.txt}</span></div><div class="body">${o.t}</div>${c.warn}</div>`;cards.querySelector('.src').onclick=e=>{e.stopPropagation();pop(e.target.dataset.d||'来源未提供')}}
+function ask(v){v=(v||q.value).trim();if(!v){cards.innerHTML='<div class="empty">✏️ 请输入一个留学问题～</div>';return}if(v)q.value=v;render(find(v))}
+document.getElementById('ask').onclick=()=>ask();
+q.addEventListener('keypress',e=>{if(e.key==='Enter'){e.preventDefault();ask()}});
+document.getElementById('cmpBtn').onclick=()=>document.getElementById('cmp').classList.toggle('show');
+document.getElementById('close').onclick=()=>document.getElementById('cmp').classList.remove('show');
+D.forEach(d=>{const b=document.createElement('span');b.className='chip';b.textContent=d.label;b.onclick=()=>ask(d.k[0]);chips.appendChild(b)});
+</script>
+</body>
+</html>
